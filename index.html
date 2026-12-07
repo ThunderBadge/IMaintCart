@@ -459,7 +459,7 @@
                     infoDiv.style.display = "none";
                     cartDiv.style.display = "block";
                     qrCanvas.style.display = "block";
-                    const qrCode = `${outputcode[0].code}^009^009^009`
+                    const qrCode = `${outputcode[0].code}␉␉␉␉␉${outputcode[0].amount}␉␉␉␉${assetID}␉␉␉␉␉␉${userID}␓`
                     renderQR(qrCode);
                     jobInfo.textContent = `Asset: ${assetID} ID: ${userID}`
                     qrInfo.textContent = `Item: ${outputcode[0].code} Amount: ${outputcode[0].amount}`
@@ -483,7 +483,7 @@
             nextBtn.addEventListener("click", () => {
                 if (outputcode.length > currentSelected) {
                     currentSelected++;
-                    qrCode = `${outputcode[currentSelected].code}^009^009^009`
+                    qrCode = `${outputcode[currentSelected].code}␉␉␉␉␉${outputcode[currentSelected].amount}␉␉␉␉${assetID}␉␉␉␉␉␉${userID}␓`
                     renderQR(qrCode);
                     qrInfo.textContent = `Item: ${outputcode[currentSelected].code} Amount: ${outputcode[currentSelected].amount}`
                     prvBtn.disabled = false;

@@ -226,7 +226,7 @@
 
                     // 3. Uses native BarcodeDetector on Chrome/Android, or the WASM polyfill on iOS
                     detector = new window.BarcodeDetector({
-                        formats: ["code_128"]
+                        formats: ["code_128", "code_39"]
                     });
 
                     statusEl.textContent = "Status: Requesting camera...";

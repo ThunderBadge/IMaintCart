@@ -459,7 +459,7 @@
                     infoDiv.style.display = "none";
                     cartDiv.style.display = "block";
                     qrCanvas.style.display = "block";
-                    const qrCode = `${outputcode[0].code}␉␉␉␉␉${outputcode[0].amount}␉␉␉␉${assetID}␉␉␉␉␉␉${userID}␓`
+                    const qrCode = `${outputcode[0].code}\t\t`
                     renderQR(qrCode);
                     jobInfo.textContent = `Asset: ${assetID} ID: ${userID}`
                     qrInfo.textContent = `Item: ${outputcode[0].code} Amount: ${outputcode[0].amount}`

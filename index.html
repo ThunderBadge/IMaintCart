@@ -182,7 +182,7 @@
             let userID = null;
             let assetID = null;
             let currentSelected = 0;
-            let mobile = false;
+            let mobile = true;
 
             //scannerDiv
             function stopStream() {
@@ -210,19 +210,7 @@
                 assetIDInput.placeholder = "";
 
             }
-            if (window.matchMedia("(pointer: coarse) and (max-width: 768px)").matches) {
-                mobile = true;
-            }
-            mobile = true;
-            if (mobile == true) {
-                desktopDiv.style.display = "none";
-                mobileDiv.style.display = "block";
-            } else {
-                desktopDiv.style.display = "block";
-                mobileDiv.style.display = "none";
-                barcodeInput.focus()
 
-            }
             
 
             async function startStream() {

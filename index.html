@@ -63,9 +63,6 @@
             color: red;
         }
 
-        #mobileDiv {
-            display: block;
-        }
         #desktopDiv {
             display: none;
         }
@@ -75,6 +72,7 @@
 <body>
     <h2>IMaint Cart App</h3>
         <div id="scannerDiv">
+
             <h3>Scanner:</h3>
             <div id="mobileDiv">
                 <button id="startBtn">Start Scanner</button>
@@ -125,6 +123,7 @@
             <button id="scannerBtn">Scanner</button>
         </div>
         <p id="dbug"></p>
+        <button id="toggle">Switch to desktop</button>
 
 
 
@@ -142,6 +141,7 @@
             const mobileDiv = document.getElementById("mobileDiv");
             const desktopDiv = document.getElementById("desktopDiv");
             const barcodeInput = document.getElementById("barcodeInput");
+            const toggle = document.getElementById("toggle");
 
 
             //amountDiv
@@ -210,8 +210,14 @@
                 assetIDInput.placeholder = "";
 
             }
+            toggle.addEventListener("click", () => {
+                mobile = false;
+                mobileDiv.style.display = "none";
+                desktopDiv.style.display = "block";
+                dbug.textContent = "t";
+                toggle.style.display = "none";
+            });
 
-            
 
             async function startStream() {
                 try {
@@ -452,7 +458,7 @@
                     infoDiv.style.display = "none";
                     cartDiv.style.display = "block";
                     qrCanvas.style.display = "block";
-                    const `${outputcode[0].code}\t\t\t\t\t${outputcode[0].amount}\t\t\t\t${assetID}\t\t\t\t\t\t${userID}\x13`
+                    const qrCode = `${outputcode[0].code}^009^009^009`
                     renderQR(qrCode);
                     jobInfo.textContent = `Asset: ${assetID} ID: ${userID}`
                     qrInfo.textContent = `Item: ${outputcode[0].code} Amount: ${outputcode[0].amount}`
@@ -476,7 +482,7 @@
             nextBtn.addEventListener("click", () => {
                 if (outputcode.length > currentSelected) {
                     currentSelected++;
-                    qrCode = `${outputcode[currentSelected].code}\t\t\t\t\t${outputcode[currentSelected].amount}\t\t\t\t${assetID}\t\t\t\t\t\t${userID}\x13`
+                    qrCode = `${outputcode[0].code}\t\t\t\t\t${outputcode[0].amount}\t\t\t\t${assetID}\t\t\t\t\t\t${userID}\x13`
                     renderQR(qrCode);
                     qrInfo.textContent = `Item: ${outputcode[currentSelected].code} Amount: ${outputcode[currentSelected].amount}`
                     prvBtn.disabled = false;
@@ -490,7 +496,7 @@
             prvBtn.addEventListener("click", () => {
                 if (currentSelected != 0) {
                     currentSelected--;
-                    qrCode = `${outputcode[currentSelected].code}^009^009^009`
+                    qrCode = `${outputcode[currentSelected].code}\t\t\t\t\t${outputcode[currentSelected].amount}\t\t\t\t${assetID}\t\t\t\t\t\t${userID}\x13`
                     renderQR(qrCode);
                     nextBtn.disabled = false;
                     qrInfo.textContent = `Item: ${outputcode[currentSelected].code} Amount: ${outputcode[currentSelected].amount}`;

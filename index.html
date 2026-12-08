@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Native BarcodeDetector + Live Stream</title>
+    <title>IMaint Cart</title>
     <!-- 1. Load the iOS-compatible WebAssembly polyfill -->
     <script src="https://fastly.jsdelivr.net/npm/barcode-detector@3/dist/iife/polyfill.min.js"></script>
 
@@ -466,7 +466,9 @@
                     currentSelected = 0;
                     if (outputcode.length == 1) { nextBtn.disabled = true; }
                 } else {
+                    nextBtn.disabled = false;
                     nextBtn.focus();
+                    
                     infoErr.style.display = "block";
                     if (assetIDInput.value.length != 6) {
                         if (assetIDInput.value.length == 0) { infoErr.textContent = `Err: Enter a asset` }
